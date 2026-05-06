@@ -2166,15 +2166,17 @@
         let cloudDb = null;
         let cloudReady = false;
         
-        // 初始化 CloudBase
+        // 初始化 CloudBase（使用匿名登录，无需配置安全域名）
         async function initCloudBase() {
             try {
                 cloudBaseApp = cloudbase.init({
                     env: CLOUD_ENV_ID
                 });
+                // 使用匿名登录（无需配置安全域名）
+                await cloudBaseApp.auth({ persistence: 'local' }).anonymousAuthProvider().signIn();
                 cloudDb = cloudBaseApp.database();
                 cloudReady = true;
-                console.log('CloudBase 初始化成功');
+                console.log('CloudBase 匿名登录成功');
             } catch (e) {
                 console.error('CloudBase 初始化失败:', e);
             }
